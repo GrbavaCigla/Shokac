@@ -181,15 +181,26 @@ class _Connected extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             StatusCard(controller: controller),
-            if (!controller.model.known)
+            if (!controller.model.tested)
               UnaAlert(
                 variant: UnaAlertVariant.warning,
-                title: Text(context.tr('Unknown model')),
+                title: Text(
+                  controller.model.known
+                      ? context.tr('Not tested on this model')
+                      : context.tr('Unknown model'),
+                ),
                 description: Text(
-                  context.tr(
-                    'Šokac does not know this headset. Some of these settings '
-                    'may do nothing on it.',
-                  ),
+                  controller.model.known
+                      ? context.tr(
+                          'The developer of Šokac has only tested the OpenRun '
+                          'Pro 2. Some of these settings may not work on your '
+                          'headset.',
+                        )
+                      : context.tr(
+                          'Šokac does not know this headset, and its developer '
+                          'has only tested the OpenRun Pro 2. Some of these '
+                          'settings may do nothing on yours.',
+                        ),
                 ),
               ),
             if (controller.equalizer != null)

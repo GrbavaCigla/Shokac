@@ -182,6 +182,22 @@ void main() {
     expect(find.text('Noise cancelling'), findsOneWidget);
   });
 
+  for (final (name, warning) in [
+    ('OpenRun Pro 2 by Shokz', null),
+    ('OpenSwim Pro by Shokz', 'Not tested on this model'),
+    ('OpenFit Pro by Shokz', 'Not tested on this model'),
+    ('OpenMove by Shokz', 'Unknown model'),
+  ]) {
+    testWidgets('$name ${warning ?? 'has no warning'}', (tester) async {
+      await open(tester, demo(names: [name]));
+      expect(
+        find.byType(UnaAlert),
+        warning == null ? findsNothing : findsOneWidget,
+      );
+      if (warning != null) expect(find.text(warning), findsOneWidget);
+    });
+  }
+
   testWidgets('changes the language of the app', (tester) async {
     await open(tester, demo());
     await tester.tap(find.bySemanticsLabel('App language'));

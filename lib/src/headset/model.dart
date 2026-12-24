@@ -68,6 +68,7 @@ class HeadsetModel {
     this.equalizerV2 = false,
     this.earbuds = false,
     this.known = true,
+    this.tested = false,
   });
 
   final String name;
@@ -88,6 +89,9 @@ class HeadsetModel {
 
   /// False when the headset's name was not recognized.
   final bool known;
+
+  /// Whether the developer has this model to test on.
+  final bool tested;
 
   /// What to call a headset of this model: its Bluetooth name if the model is
   /// not one we know.
@@ -121,6 +125,7 @@ class HeadsetModel {
 
   static const openRunPro2 = HeadsetModel(
     name: 'OpenRun Pro 2',
+    tested: true,
     presets: [
       Preset.standard,
       Preset.classic,

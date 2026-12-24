@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Šokac\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 00:48+0100\n"
+"POT-Creation-Date: 2026-12-25 00:52+0100\n"
 "PO-Revision-Date: 2026-12-25 00:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: Serbian\n"
@@ -107,16 +107,24 @@ msgid "Try again"
 msgstr "Pokušaj ponovo"
 
 #: lib/src/ui/headset_page.dart
+msgid "Not tested on this model"
+msgstr "Nije testirano na ovom modelu"
+
+#: lib/src/ui/headset_page.dart
 msgid "Unknown model"
 msgstr "Nepoznat model"
 
 #: lib/src/ui/headset_page.dart
 msgid ""
-"Šokac does not know this headset. Some of these settings may do nothing on "
-"it."
-msgstr ""
-"Šokac ne poznaje ove slušalice. Neka od ovih podešavanja možda neće raditi "
-"na njima."
+"The developer of Šokac has only tested the OpenRun Pro 2. Some of these "
+"settings may not work on your headset."
+msgstr "Autor aplikacije Šokac testirao je samo OpenRun Pro 2. Neka od ovih podešavanja možda neće raditi na tvojim slušalicama."
+
+#: lib/src/ui/headset_page.dart
+msgid ""
+"Šokac does not know this headset, and its developer has only tested the "
+"OpenRun Pro 2. Some of these settings may do nothing on yours."
+msgstr "Šokac ne poznaje ove slušalice, a autor aplikacije je testirao samo OpenRun Pro 2. Neka od ovih podešavanja možda neće raditi na tvojim."
 
 #: lib/src/ui/home_page.dart
 msgid "No Bluetooth"

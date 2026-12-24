@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Šokac\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 00:48+0100\n"
+"POT-Creation-Date: 2026-12-25 00:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -104,13 +104,23 @@ msgid "Try again"
 msgstr ""
 
 #: lib/src/ui/headset_page.dart
+msgid "Not tested on this model"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
 msgid "Unknown model"
 msgstr ""
 
 #: lib/src/ui/headset_page.dart
 msgid ""
-"Šokac does not know this headset. Some of these settings may do nothing on "
-"it."
+"The developer of Šokac has only tested the OpenRun Pro 2. Some of these "
+"settings may not work on your headset."
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid ""
+"Šokac does not know this headset, and its developer has only tested the "
+"OpenRun Pro 2. Some of these settings may do nothing on yours."
 msgstr ""
 
 #: lib/src/ui/home_page.dart
