@@ -60,6 +60,13 @@ class HeadsetController extends ChangeNotifier {
   int? get caseBattery => _caseBattery;
   int? _caseBattery;
 
+  /// From 0 to [maxVolume].
+  int? get volume => _volume;
+  int? _volume;
+
+  bool? get playing => _playing;
+  bool? _playing;
+
   EqualizerState? get equalizer => _equalizer;
   EqualizerState? _equalizer;
 
@@ -154,6 +161,8 @@ class HeadsetController extends ChangeNotifier {
 
   void _onNotification(Message message) {
     final read = switch (message.command) {
+      Command.volumeNotify => _readVolume(),
+      Command.playbackNotify => _readPlaying(),
       Command.equalizerNotify => _readEqualizer(),
       Command.devicesNotify => _readDevices(),
       Command.mediaSourceNotify => _readSetting(Setting.mediaSource),
@@ -174,6 +183,31 @@ class HeadsetController extends ChangeNotifier {
   /// Reads everything again.
   Future<void> refresh() => _ignoreClosed(_readAll());
 
+  /// Reads what changes while listening. The OpenRun Pro 2 was never seen
+  /// reporting these by itself, so the screen asks every few seconds.
+  Future<void> refreshPlayback() async {
+    if (_refreshingPlayback || _status != LinkStatus.connected) return;
+    _refreshingPlayback = true;
+    try {
+      await _ignoreClosed(_readPlayback());
+    } finally {
+      _refreshingPlayback = false;
+    }
+  }
+
+  bool _refreshingPlayback = false;
+
+  Future<void> _readPlayback() async {
+    await _readPlaying();
+    await _readVolume();
+  }
+
+  Future<void> _readPlaying() =>
+      _read('playing', (client) async => _playing = await client.playing());
+
+  Future<void> _readVolume() =>
+      _read('volume', (client) async => _volume = await client.volume());
+
   Future<void> _readAll() async {
     await _read('battery', (client) async => _battery = await client.battery());
     if (model.earbuds) {
@@ -182,6 +216,7 @@ class HeadsetController extends ChangeNotifier {
         (client) async => _caseBattery = await client.caseBattery(),
       );
     }
+    await _readPlayback();
     await _readEqualizer();
     await _readDevices();
     for (final setting in Setting.values) {
