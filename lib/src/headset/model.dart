@@ -89,6 +89,10 @@ class HeadsetModel {
   /// False when the headset's name was not recognized.
   final bool known;
 
+  /// What to call a headset of this model: its Bluetooth name if the model is
+  /// not one we know.
+  String displayName(String bluetoothName) => known ? name : bluetoothName;
+
   List<int> presetArgs(Preset preset) {
     assert(preset != Preset.custom, 'custom needs band gains');
     return [preset.code, ...presetTuning[preset] ?? List.filled(7, 0)];
