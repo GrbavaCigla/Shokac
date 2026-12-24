@@ -136,6 +136,7 @@ class _ChoiceRow extends StatelessWidget {
     final index = await showUnaActionSheet<int>(
       context: context,
       title: Text(title),
+      cancelLabel: Text(context.tr('Cancel')),
       actions: [
         for (final (index, label) in labels.indexed)
           UnaActionSheetAction(

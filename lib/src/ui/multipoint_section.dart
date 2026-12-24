@@ -31,6 +31,7 @@ class MultipointSection extends StatelessWidget {
       showUnaActionSheet<RememberedDevice>(
         context: context,
         title: Text(context.tr('Which device stays connected?')),
+        cancelLabel: Text(context.tr('Cancel')),
         message: Text(
           context.tr('Without multipoint the headset keeps only one.'),
         ),

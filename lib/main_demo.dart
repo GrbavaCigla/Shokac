@@ -9,7 +9,13 @@ import 'package:flutter/widgets.dart';
 
 import 'src/demo/demo_bluetooth.dart';
 import 'src/state/band_store.dart';
+import 'src/state/language.dart';
 import 'src/ui/app.dart';
 
-void main() =>
-    runApp(ShokacApp(bluetooth: DemoBluetooth(), store: MemoryBandStore()));
+void main() => runApp(
+  ShokacApp(
+    bluetooth: DemoBluetooth(),
+    store: MemoryBandStore(),
+    language: languageChoiceEnabled ? LanguageSetting() : null,
+  ),
+);

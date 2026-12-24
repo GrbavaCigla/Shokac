@@ -1,0 +1,468 @@
+# Serbian translation of Šokac, in the Latin script.
+# This file is distributed under the same license as Šokac.
+msgid ""
+msgstr ""
+"Project-Id-Version: Šokac\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 00:48+0100\n"
+"PO-Revision-Date: 2026-12-25 00:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: Serbian\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: lib/src/ui/about_section.dart
+msgid "About"
+msgstr "O aplikaciji"
+
+#: lib/src/ui/about_section.dart
+msgid "Not affiliated with Shokz. Shokz is a trademark of its owner."
+msgstr "Nije povezano sa kompanijom Shokz. Shokz je žig svog vlasnika."
+
+#: lib/src/ui/about_section.dart
+msgid "Firmware"
+msgstr "Firmver"
+
+#: lib/src/ui/about_section.dart
+msgid "About Šokac"
+msgstr "O aplikaciji Šokac"
+
+#: lib/src/ui/about_section.dart
+msgid ""
+"A free app for Shokz headphones that works in every region.\n"
+"\n"
+"The name plays on Shokz and Šokac, a member of the Šokci, a national "
+"minority in Vojvodina.\n"
+"\n"
+"Licensed under the GNU GPL, version 3 or later, with no warranty."
+msgstr ""
+"Slobodna aplikacija za Shokz slušalice koja radi u svakom regionu.\n"
+"\n"
+"Ime je igra reči: Shokz i Šokac, pripadnik Šokaca, nacionalne manjine u "
+"Vojvodini.\n"
+"\n"
+"Objavljeno pod licencom GNU GPL, verzija 3 ili novija, bez ikakve garancije."
+
+#: lib/src/ui/about_section.dart
+msgid "Licenses"
+msgstr "Licence"
+
+#: lib/src/ui/about_section.dart
+msgid "Close"
+msgstr "Zatvori"
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Equalizer"
+msgstr "Ekvilajzer"
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Preset"
+msgstr "Profil zvuka"
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Pick a preset."
+msgstr "Izaberi profil zvuka."
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Low"
+msgstr "Niski"
+
+#: lib/src/ui/equalizer_card.dart
+msgid "High"
+msgstr "Visoki"
+
+#: lib/src/ui/equalizer_card.dart
+#, python-brace-format
+msgid "Band {band} of {count}"
+msgstr "Opseg {band} od {count}"
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Reset"
+msgstr "Poništi"
+
+#: lib/src/ui/headset_page.dart
+msgid "That did not work"
+msgstr "Nije uspelo"
+
+#: lib/src/ui/headset_page.dart
+#, python-brace-format
+msgid "Connecting to {headset}"
+msgstr "Povezivanje sa {headset}"
+
+#: lib/src/ui/headset_page.dart
+msgid "This can take a few seconds."
+msgstr "Ovo može da potraje nekoliko sekundi."
+
+#: lib/src/ui/headset_page.dart
+#, python-brace-format
+msgid "{headset} is not connected"
+msgstr "Nema veze sa {headset}"
+
+#: lib/src/ui/headset_page.dart
+msgid "Try again"
+msgstr "Pokušaj ponovo"
+
+#: lib/src/ui/headset_page.dart
+msgid "Unknown model"
+msgstr "Nepoznat model"
+
+#: lib/src/ui/headset_page.dart
+msgid ""
+"Šokac does not know this headset. Some of these settings may do nothing on "
+"it."
+msgstr ""
+"Šokac ne poznaje ove slušalice. Neka od ovih podešavanja možda neće raditi "
+"na njima."
+
+#: lib/src/ui/home_page.dart
+msgid "No Bluetooth"
+msgstr "Nema Bluetootha"
+
+#: lib/src/ui/home_page.dart
+msgid "This device has no Bluetooth, so it cannot reach a headset."
+msgstr "Ovaj uređaj nema Bluetooth, pa ne može da se poveže sa slušalicama."
+
+#: lib/src/ui/home_page.dart
+msgid "Allow nearby devices"
+msgstr "Dozvoli uređaje u blizini"
+
+#: lib/src/ui/home_page.dart
+msgid ""
+"Without this permission Šokac cannot reach your headset. If Android no "
+"longer asks, allow it in the app settings."
+msgstr ""
+"Bez ove dozvole Šokac ne može da se poveže sa slušalicama. Ako Android više "
+"ne pita, dozvoli je u podešavanjima aplikacije."
+
+#: lib/src/ui/home_page.dart
+msgid ""
+"Šokac needs this permission to talk to your headset. It is not used for "
+"anything else."
+msgstr ""
+"Šokcu treba ova dozvola da bi komunicirao sa slušalicama. Ne koristi se ni "
+"za šta drugo."
+
+#: lib/src/ui/home_page.dart
+msgid "Allow"
+msgstr "Dozvoli"
+
+#: lib/src/ui/home_page.dart
+msgid "App settings"
+msgstr "Podešavanja aplikacije"
+
+#: lib/src/ui/home_page.dart
+msgid "Bluetooth is off"
+msgstr "Bluetooth je isključen"
+
+#: lib/src/ui/home_page.dart
+msgid "Turn it on to reach your headset."
+msgstr "Uključi ga da bi se povezao sa slušalicama."
+
+#: lib/src/ui/home_page.dart
+msgid "Turn on"
+msgstr "Uključi"
+
+#: lib/src/ui/home_page.dart
+msgid "No Shokz headset paired"
+msgstr "Nema uparenih Shokz slušalica"
+
+#: lib/src/ui/home_page.dart
+msgid "Pair your headset in the Bluetooth settings, then come back here."
+msgstr "Upari slušalice u Bluetooth podešavanjima, pa se vrati ovde."
+
+#: lib/src/ui/home_page.dart
+msgid "Bluetooth settings"
+msgstr "Bluetooth podešavanja"
+
+#: lib/src/ui/home_page.dart
+msgid "Your headsets"
+msgstr "Tvoje slušalice"
+
+#: lib/src/ui/language_button.dart
+msgid "App language"
+msgstr "Jezik aplikacije"
+
+#: lib/src/ui/language_button.dart lib/src/ui/multipoint_section.dart
+#: lib/src/ui/settings_section.dart
+msgid "Cancel"
+msgstr "Otkaži"
+
+#: lib/src/ui/language_button.dart
+msgid "Same as the phone"
+msgstr "Isti kao na telefonu"
+
+#: lib/src/ui/messages.dart
+msgid "Standard"
+msgstr "Standardni"
+
+#: lib/src/ui/messages.dart
+msgid "Vocal"
+msgstr "Govor"
+
+#: lib/src/ui/messages.dart
+msgid "Bass boost"
+msgstr "Jači bas"
+
+#: lib/src/ui/messages.dart
+msgid "Treble boost"
+msgstr "Jači visoki"
+
+#: lib/src/ui/messages.dart
+msgid "Classic"
+msgstr "Klasični"
+
+#: lib/src/ui/messages.dart
+msgid "Volume boost"
+msgstr "Glasnije"
+
+#: lib/src/ui/messages.dart
+msgid "Swimming"
+msgstr "Plivanje"
+
+#: lib/src/ui/messages.dart
+msgid "Privacy"
+msgstr "Privatnost"
+
+#: lib/src/ui/messages.dart
+msgid "Custom"
+msgstr "Po želji"
+
+#: lib/src/ui/messages.dart
+msgid "Balanced, for everyday listening."
+msgstr "Uravnotežen, za svakodnevno slušanje."
+
+#: lib/src/ui/messages.dart
+msgid "Clearer speech for podcasts and audiobooks."
+msgstr "Jasniji govor za podkaste i audio-knjige."
+
+#: lib/src/ui/messages.dart
+msgid "More low end."
+msgstr "Više niskih tonova."
+
+#: lib/src/ui/messages.dart
+msgid "Brighter highs."
+msgstr "Izraženiji visoki tonovi."
+
+#: lib/src/ui/messages.dart
+msgid "Bone conduction only, with the air-conduction speaker off."
+msgstr "Samo koštana provodljivost, bez zvučnika za vazdušnu provodljivost."
+
+#: lib/src/ui/messages.dart
+msgid "Louder, for noisy places."
+msgstr "Glasnije, za bučna mesta."
+
+#: lib/src/ui/messages.dart
+msgid "For use under water. Works in MP3 mode only."
+msgstr "Za slušanje pod vodom. Radi samo u MP3 režimu."
+
+#: lib/src/ui/messages.dart
+msgid "Leaks less sound to people nearby."
+msgstr "Ljudi u blizini manje čuju zvuk."
+
+#: lib/src/ui/messages.dart
+msgid "Your own mix."
+msgstr "Tvoja podešavanja."
+
+#: lib/src/ui/messages.dart
+msgid "Could not reach the headset. Check that it is on and nearby."
+msgstr "Slušalice nisu dostupne. Proveri da li su uključene i u blizini."
+
+#: lib/src/ui/messages.dart
+msgid "The connection to the headset was lost."
+msgstr "Veza sa slušalicama je prekinuta."
+
+#: lib/src/ui/messages.dart
+msgid "The headset did not answer."
+msgstr "Slušalice nisu odgovorile."
+
+#: lib/src/ui/messages.dart
+msgid "Too many devices are connected. Disconnect one first."
+msgstr "Previše uređaja je povezano. Prvo prekini vezu sa jednim."
+
+#: lib/src/ui/messages.dart
+msgid "The headset sent an unexpected answer."
+msgstr "Slušalice su poslale neočekivan odgovor."
+
+#: lib/src/ui/messages.dart
+msgid "The headset refused the change."
+msgstr "Slušalice su odbile promenu."
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Which device stays connected?"
+msgstr "Koji uređaj ostaje povezan?"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Without multipoint the headset keeps only one."
+msgstr "Bez istovremene veze slušalice zadržavaju samo jedan."
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Paired with this headset"
+msgstr "Upareno sa ovim slušalicama"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Multipoint"
+msgstr "Istovremena veza"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Stay connected to two devices at once"
+msgstr "Budi povezan sa dva uređaja odjednom"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "This phone"
+msgstr "Ovaj telefon"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Connected"
+msgstr "Povezano"
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Not connected"
+msgstr "Nije povezano"
+
+#: lib/src/ui/settings_section.dart
+msgid "Settings"
+msgstr "Podešavanja"
+
+#: lib/src/ui/settings_section.dart
+msgid "Voice prompts"
+msgstr "Glasovne poruke"
+
+#: lib/src/ui/settings_section.dart
+msgid "English"
+msgstr "Engleski"
+
+#: lib/src/ui/settings_section.dart
+msgid "Chinese"
+msgstr "Kineski"
+
+#: lib/src/ui/settings_section.dart
+msgid "Japanese"
+msgstr "Japanski"
+
+#: lib/src/ui/settings_section.dart
+msgid "Korean"
+msgstr "Korejski"
+
+#: lib/src/ui/settings_section.dart
+msgid "Noise cancelling"
+msgstr "Poništavanje buke"
+
+#: lib/src/ui/settings_section.dart
+msgid "Dolby Atmos"
+msgstr "Dolby Atmos"
+
+#: lib/src/ui/settings_section.dart
+msgid "Head tracking"
+msgstr "Praćenje pokreta glave"
+
+#: lib/src/ui/settings_section.dart
+msgid "Needs Dolby Atmos"
+msgstr "Zahteva Dolby Atmos"
+
+#: lib/src/ui/settings_section.dart
+msgid "Wearing detection"
+msgstr "Prepoznavanje nošenja"
+
+#: lib/src/ui/settings_section.dart
+msgid "Notices when you take the earbuds out"
+msgstr "Primećuje kada izvadiš slušalice iz ušiju"
+
+#: lib/src/ui/settings_section.dart
+msgid "Play from"
+msgstr "Izvor zvuka"
+
+#: lib/src/ui/settings_section.dart
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: lib/src/ui/settings_section.dart
+msgid "MP3 player"
+msgstr "MP3 plejer"
+
+#: lib/src/ui/settings_section.dart
+msgid "MP3 order"
+msgstr "Redosled MP3 pesama"
+
+#: lib/src/ui/settings_section.dart
+msgid "Normal"
+msgstr "Redom"
+
+#: lib/src/ui/settings_section.dart
+msgid "Shuffle"
+msgstr "Nasumično"
+
+#: lib/src/ui/settings_section.dart
+msgid "Repeat"
+msgstr "Ponavljanje"
+
+#: lib/src/ui/settings_section.dart
+msgid "Buttons"
+msgstr "Dugmad"
+
+#: lib/src/ui/settings_section.dart
+msgid "Hold for assistant, volume + and − for source"
+msgstr "Držanje za asistenta, jačina + i − za izvor"
+
+#: lib/src/ui/settings_section.dart
+msgid "Hold for source, volume + and − for assistant"
+msgstr "Držanje za izvor, jačina + i − za asistenta"
+
+#: lib/src/ui/settings_section.dart
+msgid "Both switch the source"
+msgstr "Oba menjaju izvor"
+
+#: lib/src/ui/settings_section.dart
+msgid "Both call the assistant"
+msgstr "Oba pozivaju asistenta"
+
+#: lib/src/ui/settings_section.dart
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: lib/src/ui/settings_section.dart
+msgid "Strength"
+msgstr "Jačina"
+
+#: lib/src/ui/settings_section.dart
+msgid "Noise cancelling strength"
+msgstr "Jačina poništavanja buke"
+
+#: lib/src/ui/status_card.dart
+msgid "Playing"
+msgstr "Svira"
+
+#: lib/src/ui/status_card.dart
+msgid "Paused"
+msgstr "Pauzirano"
+
+#: lib/src/ui/status_card.dart
+#, python-brace-format
+msgid "{count} device connected"
+msgid_plural "{count} devices connected"
+msgstr[0] "{count} povezan uređaj"
+msgstr[1] "{count} povezana uređaja"
+msgstr[2] "{count} povezanih uređaja"
+
+#: lib/src/ui/status_card.dart
+msgid "Left"
+msgstr "Leva"
+
+#: lib/src/ui/status_card.dart
+msgid "Right"
+msgstr "Desna"
+
+#: lib/src/ui/status_card.dart
+msgid "Case"
+msgstr "Kutija"
+
+#: lib/src/ui/status_card.dart
+msgid "Battery"
+msgstr "Baterija"
+
+#: lib/src/ui/status_card.dart
+msgid "Volume"
+msgstr "Jačina zvuka"

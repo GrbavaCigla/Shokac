@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Šokac\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 01:20+0100\n"
+"POT-Creation-Date: 2026-12-25 00:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -171,6 +171,19 @@ msgstr ""
 
 #: lib/src/ui/home_page.dart
 msgid "Your headsets"
+msgstr ""
+
+#: lib/src/ui/language_button.dart
+msgid "App language"
+msgstr ""
+
+#: lib/src/ui/language_button.dart lib/src/ui/multipoint_section.dart
+#: lib/src/ui/settings_section.dart
+msgid "Cancel"
+msgstr ""
+
+#: lib/src/ui/language_button.dart
+msgid "Same as the phone"
 msgstr ""
 
 #: lib/src/ui/messages.dart

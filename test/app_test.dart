@@ -5,6 +5,7 @@ import 'package:shokac/src/bluetooth/bluetooth.dart';
 import 'package:shokac/src/demo/demo_bluetooth.dart';
 import 'package:shokac/src/headset/model.dart';
 import 'package:shokac/src/state/band_store.dart';
+import 'package:shokac/src/state/language.dart';
 import 'package:shokac/src/ui/app.dart';
 import 'package:una/una.dart';
 
@@ -13,6 +14,8 @@ void main() {
     WidgetTester tester,
     DemoBluetooth bluetooth, {
     double textScale = 1,
+    AppLanguage? language,
+    bool languageChoice = true,
   }) async {
     tester.view
       ..physicalSize = const Size(1080, 2400)
@@ -21,7 +24,11 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(
-      ShokacApp(bluetooth: bluetooth, store: MemoryBandStore()),
+      ShokacApp(
+        bluetooth: bluetooth,
+        store: MemoryBandStore(),
+        language: languageChoice ? LanguageSetting(language) : null,
+      ),
     );
     await settle(tester);
   }
@@ -175,21 +182,63 @@ void main() {
     expect(find.text('Noise cancelling'), findsOneWidget);
   });
 
+  testWidgets('changes the language of the app', (tester) async {
+    await open(tester, demo());
+    await tester.tap(find.bySemanticsLabel('App language'));
+    await settle(tester);
+    await tester.tap(find.text('Srpski'));
+    await settle(tester);
+    expect(find.text('Ekvilajzer'), findsOneWidget);
+    expect(find.textContaining('2 povezana uređaja'), findsOneWidget);
+    expect(find.text('Equalizer'), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('Jezik aplikacije'));
+    await settle(tester);
+    expect(find.text('Otkaži'), findsOneWidget);
+    await tester.tap(find.text('English'));
+    await settle(tester);
+    expect(find.text('Equalizer'), findsOneWidget);
+  });
+
+  testWidgets('stays in English without a language choice', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('sr', 'RS')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await open(tester, demo(), languageChoice: false);
+    expect(find.text('Equalizer'), findsOneWidget);
+    expect(find.bySemanticsLabel('App language'), findsNothing);
+  });
+
+  testWidgets('follows the language of the phone', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('sr', 'RS')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await open(tester, demo());
+    expect(find.text('Ekvilajzer'), findsOneWidget);
+  });
+
   for (final name in [
     'OpenRun Pro 2 by Shokz',
     'OpenSwim Pro by Shokz',
     'OpenFit Pro by Shokz',
   ]) {
-    testWidgets('$name fits with large text', (tester) async {
-      await open(tester, demo(names: [name]), textScale: 2);
-      expect(tester.takeException(), isNull);
-      await tester.drag(
-        find.byType(SingleChildScrollView).first,
-        const Offset(0, -1500),
-      );
-      await settle(tester);
-      expect(tester.takeException(), isNull);
-    });
+    for (final language in AppLanguage.values) {
+      testWidgets('$name fits with large text in ${language.name}', (
+        tester,
+      ) async {
+        await open(
+          tester,
+          demo(names: [name]),
+          textScale: 2,
+          language: language,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.drag(
+          find.byType(SingleChildScrollView).first,
+          const Offset(0, -1500),
+        );
+        await settle(tester);
+        expect(tester.takeException(), isNull);
+      });
+    }
   }
 }
 

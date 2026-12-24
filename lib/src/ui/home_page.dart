@@ -8,6 +8,7 @@ import '../bluetooth/bluetooth.dart';
 import '../headset/model.dart';
 import '../state/band_store.dart';
 import 'headset_page.dart';
+import 'language_button.dart';
 import 'translate.dart';
 
 /// Gets from a cold start to a headset: permission, Bluetooth, pairing. With
@@ -152,7 +153,7 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => UnaScaffold(
-    appBar: const UnaAppBar(title: Text('Šokac')),
+    appBar: const UnaAppBar(title: Text('Šokac'), actions: [LanguageButton()]),
     body: Center(
       child: UnaPageContainer(
         alignment: Alignment.center,
@@ -175,7 +176,7 @@ class _HeadsetList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => UnaScaffold(
-    appBar: const UnaAppBar(title: Text('Šokac')),
+    appBar: const UnaAppBar(title: Text('Šokac'), actions: [LanguageButton()]),
     body: UnaPageContainer(
       scrollable: true,
       child: UnaListSection(

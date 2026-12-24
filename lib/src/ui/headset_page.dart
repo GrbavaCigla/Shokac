@@ -10,6 +10,7 @@ import '../state/band_store.dart';
 import '../state/headset_controller.dart';
 import 'about_section.dart';
 import 'equalizer_card.dart';
+import 'language_button.dart';
 import 'messages.dart';
 import 'multipoint_section.dart';
 import 'run_change.dart';
@@ -115,7 +116,10 @@ class _HeadsetPageState extends State<HeadsetPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _controller,
     builder: (context, _) => UnaScaffold(
-      appBar: UnaAppBar(title: const Text('Šokac')),
+      appBar: UnaAppBar(
+        title: const Text('Šokac'),
+        actions: const [LanguageButton()],
+      ),
       body: switch (_controller.status) {
         LinkStatus.connected => _Connected(controller: _controller, run: _run),
         LinkStatus.connecting => _Centered(
