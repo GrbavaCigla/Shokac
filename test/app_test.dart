@@ -32,6 +32,7 @@ void main() {
   testWidgets('opens the only headset and switches to Classic', (tester) async {
     final bluetooth = demo();
     await open(tester, bluetooth);
+    expect(find.text('Šokac'), findsOneWidget);
     expect(find.text('OpenRun Pro 2'), findsOneWidget);
     expect(find.text('80%'), findsOneWidget);
 
@@ -40,6 +41,44 @@ void main() {
     expect(bluetooth.headset!.preset, Preset.classic.code);
     expect(find.text(Preset.classic.description), findsOneWidget);
     expect(find.byType(UnaSlider), findsNothing);
+  });
+
+  testWidgets('follows volume and playback while open', (tester) async {
+    final bluetooth = demo();
+    await open(tester, bluetooth);
+    expect(find.text('Playing · 2 devices connected'), findsOneWidget);
+    expect(find.text('13/16'), findsOneWidget);
+
+    bluetooth.headset!
+      ..volume = 9
+      ..playing = false;
+    await tester.pump(const Duration(seconds: 3));
+    await settle(tester);
+    expect(find.textContaining('Paused'), findsOneWidget);
+    expect(find.text('9/16'), findsOneWidget);
+  });
+
+  testWidgets('does not ask for playback in the background', (tester) async {
+    final bluetooth = demo();
+    await open(tester, bluetooth);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    final asked = bluetooth.headset!.received.length;
+    await tester.pump(const Duration(seconds: 10));
+    expect(bluetooth.headset!.received, hasLength(asked));
+    for (final state in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await settle(tester);
   });
 
   testWidgets('a custom band is sent when its slider is let go', (
@@ -105,7 +144,7 @@ void main() {
   testWidgets('says why it cannot connect', (tester) async {
     final bluetooth = demo()..reachable = false;
     await open(tester, bluetooth);
-    expect(find.text('Not connected'), findsOneWidget);
+    expect(find.text('OpenRun Pro 2 is not connected'), findsOneWidget);
     bluetooth.reachable = true;
     await tester.tap(find.text('Try again'));
     await settle(tester);

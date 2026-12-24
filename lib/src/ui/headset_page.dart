@@ -9,11 +9,11 @@ import '../headset/client.dart';
 import '../state/band_store.dart';
 import '../state/headset_controller.dart';
 import 'about_section.dart';
-import 'battery_card.dart';
 import 'equalizer_card.dart';
 import 'multipoint_section.dart';
 import 'run_change.dart';
 import 'settings_section.dart';
+import 'status_card.dart';
 
 /// Everything about one headset. Connects when it opens and hangs up when it
 /// closes.
@@ -42,6 +42,9 @@ class _HeadsetPageState extends State<HeadsetPage> {
   late final AppLifecycleListener _lifecycle;
   late final HeadsetController _controller;
 
+  /// Runs only while the app is on screen.
+  Timer? _playbackTimer;
+
   @override
   void initState() {
     super.initState();
@@ -53,21 +56,35 @@ class _HeadsetPageState extends State<HeadsetPage> {
     // The headset does not report battery changes, and settings may have been
     // changed from elsewhere.
     _lifecycle = AppLifecycleListener(
+      onShow: _watchPlayback,
+      onHide: () => _playbackTimer?.cancel(),
       onResume: () => unawaited(
         _controller.status == LinkStatus.connected
             ? _controller.refresh()
             : _controller.connect(),
       ),
     );
+    _watchPlayback();
     unawaited(_controller.connect());
+  }
+
+  void _watchPlayback() {
+    _playbackTimer?.cancel();
+    _playbackTimer = Timer.periodic(
+      const Duration(seconds: 3),
+      (_) => unawaited(_controller.refreshPlayback()),
+    );
   }
 
   @override
   void dispose() {
+    _playbackTimer?.cancel();
     _lifecycle.dispose();
     _controller.dispose();
     super.dispose();
   }
+
+  String get _name => _controller.model.displayName(widget.headset.name);
 
   void _retry() {
     widget.onRetry();
@@ -96,22 +113,20 @@ class _HeadsetPageState extends State<HeadsetPage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _controller,
     builder: (context, _) => UnaScaffold(
-      appBar: UnaAppBar(
-        title: Text(_controller.model.displayName(widget.headset.name)),
-      ),
+      appBar: UnaAppBar(title: const Text('Šokac')),
       body: switch (_controller.status) {
         LinkStatus.connected => _Connected(controller: _controller, run: _run),
-        LinkStatus.connecting => const _Centered(
+        LinkStatus.connecting => _Centered(
           child: UnaEmpty(
-            icon: UnaSpinner(),
-            title: Text('Connecting'),
-            description: Text('This can take a few seconds.'),
+            icon: const UnaSpinner(),
+            title: Text('Connecting to $_name'),
+            description: const Text('This can take a few seconds.'),
           ),
         ),
         LinkStatus.disconnected => _Centered(
           child: UnaEmpty(
             icon: const PhosphorIcon(PhosphorIconsRegular.plugs),
-            title: const Text('Not connected'),
+            title: Text('$_name is not connected'),
             description: Text('${_controller.error}'),
             actions: [
               UnaButton(onPressed: _retry, child: const Text('Try again')),
@@ -152,7 +167,7 @@ class _Connected extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            BatteryCard(controller: controller),
+            StatusCard(controller: controller),
             if (!controller.model.known)
               const UnaAlert(
                 variant: UnaAlertVariant.warning,
