@@ -1,0 +1,176 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:una/una.dart';
+
+import '../bluetooth/bluetooth.dart';
+import '../headset/client.dart';
+import '../state/band_store.dart';
+import '../state/headset_controller.dart';
+import 'about_section.dart';
+import 'battery_card.dart';
+import 'equalizer_card.dart';
+import 'multipoint_section.dart';
+import 'run_change.dart';
+import 'settings_section.dart';
+
+/// Everything about one headset. Connects when it opens and hangs up when it
+/// closes.
+class HeadsetPage extends StatefulWidget {
+  const HeadsetPage({
+    required this.headset,
+    required this.bluetooth,
+    required this.store,
+    required this.onRetry,
+    super.key,
+  });
+
+  final PairedHeadset headset;
+  final Bluetooth bluetooth;
+  final BandStore store;
+
+  /// Called along with every new attempt to connect, as Bluetooth itself may
+  /// be the problem.
+  final VoidCallback onRetry;
+
+  @override
+  State<HeadsetPage> createState() => _HeadsetPageState();
+}
+
+class _HeadsetPageState extends State<HeadsetPage> {
+  late final AppLifecycleListener _lifecycle;
+  late final HeadsetController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = HeadsetController(
+      headset: widget.headset,
+      bluetooth: widget.bluetooth,
+      store: widget.store,
+    );
+    // The headset does not report battery changes, and settings may have been
+    // changed from elsewhere.
+    _lifecycle = AppLifecycleListener(
+      onResume: () => unawaited(
+        _controller.status == LinkStatus.connected
+            ? _controller.refresh()
+            : _controller.connect(),
+      ),
+    );
+    unawaited(_controller.connect());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _retry() {
+    widget.onRetry();
+    unawaited(_controller.connect());
+  }
+
+  /// Runs a change and tells the user if it fails.
+  Future<void> _run(Future<void> Function() change) async {
+    try {
+      await change();
+    } on ConnectionClosedException {
+      // The whole page says so.
+    } on HeadsetException catch (error) {
+      if (!mounted) return;
+      UnaToaster.of(context).show(
+        UnaToast(
+          variant: UnaToastVariant.destructive,
+          title: const Text('That did not work'),
+          description: Text(error.message),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _controller,
+    builder: (context, _) => UnaScaffold(
+      appBar: UnaAppBar(
+        title: Text(_controller.model.displayName(widget.headset.name)),
+      ),
+      body: switch (_controller.status) {
+        LinkStatus.connected => _Connected(controller: _controller, run: _run),
+        LinkStatus.connecting => const _Centered(
+          child: UnaEmpty(
+            icon: UnaSpinner(),
+            title: Text('Connecting'),
+            description: Text('This can take a few seconds.'),
+          ),
+        ),
+        LinkStatus.disconnected => _Centered(
+          child: UnaEmpty(
+            icon: const PhosphorIcon(PhosphorIconsRegular.plugs),
+            title: const Text('Not connected'),
+            description: Text('${_controller.error}'),
+            actions: [
+              UnaButton(onPressed: _retry, child: const Text('Try again')),
+            ],
+          ),
+        ),
+      },
+    ),
+  );
+}
+
+class _Centered extends StatelessWidget {
+  const _Centered({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: UnaPageContainer(alignment: Alignment.center, child: child),
+  );
+}
+
+class _Connected extends StatelessWidget {
+  const _Connected({required this.controller, required this.run});
+
+  final HeadsetController controller;
+  final RunChange run;
+
+  @override
+  Widget build(BuildContext context) => UnaRefreshIndicator(
+    onRefresh: controller.refresh,
+    child: SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: UnaPageContainer(
+        maxWidth: 560,
+        child: UnaColumn(
+          gap: GapSize.xl,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            BatteryCard(controller: controller),
+            if (!controller.model.known)
+              const UnaAlert(
+                variant: UnaAlertVariant.warning,
+                title: Text('Unknown model'),
+                description: Text(
+                  'Šokac does not know this headset. Some of these settings '
+                  'may do nothing on it.',
+                ),
+              ),
+            if (controller.equalizer != null)
+              EqualizerCard(controller: controller, run: run),
+            SettingsSection(controller: controller, run: run),
+            if (controller.multipoint != null)
+              MultipointSection(controller: controller, run: run),
+            AboutSection(firmware: controller.firmware),
+          ],
+        ),
+      ),
+    ),
+  );
+}
