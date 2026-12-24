@@ -1,0 +1,57 @@
+name: APK
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      # One small APK for each architecture Flutter supports, and a big one
+      # that runs on all of them.
+      - run: flutter build apk --release --split-per-abi
+      - run: flutter build apk --release
+
+      - name: Name the APKs
+        run: |
+          mkdir apk
+          cd build/app/outputs/flutter-apk
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            mv "app-$abi-release.apk" "$GITHUB_WORKSPACE/apk/shokac-$abi.apk"
+          done
+          mv app-release.apk "$GITHUB_WORKSPACE/apk/shokac-universal.apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shokac-apk
+          path: apk/*.apk
+          if-no-files-found: error
