@@ -8,6 +8,7 @@ import '../bluetooth/bluetooth.dart';
 import '../headset/model.dart';
 import '../state/band_store.dart';
 import 'headset_page.dart';
+import 'translate.dart';
 
 /// Gets from a cold start to a headset: permission, Bluetooth, pairing. With
 /// one headset paired it opens right away.
@@ -78,47 +79,54 @@ class _HomePageState extends State<HomePage> {
     final bluetooth = widget.bluetooth;
     return switch (_status) {
       null => const UnaScaffold(body: SizedBox.expand()),
-      BluetoothStatus.unsupported => const _Notice(
+      BluetoothStatus.unsupported => _Notice(
         icon: PhosphorIconsRegular.bluetoothSlash,
-        title: 'No Bluetooth',
-        description:
-            'This device has no Bluetooth, so it cannot reach a '
-            'headset.',
+        title: context.tr('No Bluetooth'),
+        description: context.tr(
+          'This device has no Bluetooth, so it cannot reach a headset.',
+        ),
       ),
       BluetoothStatus.noPermission => _Notice(
         icon: PhosphorIconsRegular.bluetooth,
-        title: 'Allow nearby devices',
+        title: context.tr('Allow nearby devices'),
         description: _permissionDenied
-            ? 'Without this permission Šokac cannot reach your headset. If '
-                  'Android no longer asks, allow it in the app settings.'
-            : 'Šokac needs this permission to talk to your headset. It is not '
-                  'used for anything else.',
+            ? context.tr(
+                'Without this permission Šokac cannot reach your headset. If '
+                'Android no longer asks, allow it in the app settings.',
+              )
+            : context.tr(
+                'Šokac needs this permission to talk to your headset. It is not '
+                'used for anything else.',
+              ),
         actions: [
-          UnaButton(onPressed: _allow, child: const Text('Allow')),
+          UnaButton(onPressed: _allow, child: Text(context.tr('Allow'))),
           if (_permissionDenied)
             UnaButton.outline(
               onPressed: bluetooth.openAppSettings,
-              child: const Text('App settings'),
+              child: Text(context.tr('App settings')),
             ),
         ],
       ),
       BluetoothStatus.off => _Notice(
         icon: PhosphorIconsRegular.bluetoothSlash,
-        title: 'Bluetooth is off',
-        description: 'Turn it on to reach your headset.',
-        actions: [UnaButton(onPressed: _turnOn, child: const Text('Turn on'))],
+        title: context.tr('Bluetooth is off'),
+        description: context.tr('Turn it on to reach your headset.'),
+        actions: [
+          UnaButton(onPressed: _turnOn, child: Text(context.tr('Turn on'))),
+        ],
       ),
       BluetoothStatus.ready => switch (_headsets) {
         [] => _Notice(
           icon: PhosphorIconsRegular.headphones,
-          title: 'No Shokz headset paired',
-          description:
-              'Pair your headset in the Bluetooth settings, then come '
-              'back here.',
+          title: context.tr('No Shokz headset paired'),
+          description: context.tr(
+            'Pair your headset in the Bluetooth settings, then come back '
+            'here.',
+          ),
           actions: [
             UnaButton(
               onPressed: bluetooth.openBluetoothSettings,
-              child: const Text('Bluetooth settings'),
+              child: Text(context.tr('Bluetooth settings')),
             ),
           ],
         ),
@@ -171,7 +179,7 @@ class _HeadsetList extends StatelessWidget {
     body: UnaPageContainer(
       scrollable: true,
       child: UnaListSection(
-        header: const Text('Your headsets'),
+        header: Text(context.tr('Your headsets')),
         children: [
           for (final headset in headsets)
             UnaListTile(

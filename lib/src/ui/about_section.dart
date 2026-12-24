@@ -4,6 +4,8 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:una/una.dart';
 
+import 'translate.dart';
+
 class AboutSection extends StatelessWidget {
   const AboutSection({required this.firmware, super.key});
 
@@ -11,15 +13,20 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => UnaListSection(
-    header: const Text('About'),
-    footer: const Text(
-      'Not affiliated with Shokz. Shokz is a trademark of its owner.',
+    header: Text(context.tr('About')),
+    footer: Text(
+      context.tr(
+        'Not affiliated with Shokz. Shokz is a trademark of its owner.',
+      ),
     ),
     children: [
       if (firmware case final firmware?)
-        UnaListTile(title: const Text('Firmware'), subtitle: Text(firmware)),
+        UnaListTile(
+          title: Text(context.tr('Firmware')),
+          subtitle: Text(firmware),
+        ),
       UnaListTile(
-        title: const Text('About Šokac'),
+        title: Text(context.tr('About Šokac')),
         showChevron: true,
         onTap: () => unawaited(_showAbout(context)),
       ),
@@ -30,11 +37,13 @@ class AboutSection extends StatelessWidget {
     context: context,
     builder: (dialog) => UnaDialog(
       title: const Text('Šokac'),
-      description: const Text(
-        'A free app for Shokz headphones that works in every region.\n\n'
-        'The name plays on Shokz and Šokac, a member of the Šokci, a national '
-        'minority in Vojvodina.\n\n'
-        'Licensed under the GNU GPL, version 3 or later, with no warranty.',
+      description: Text(
+        context.tr(
+          'A free app for Shokz headphones that works in every region.\n\n'
+          'The name plays on Shokz and Šokac, a member of the Šokci, a national '
+          'minority in Vojvodina.\n\n'
+          'Licensed under the GNU GPL, version 3 or later, with no warranty.',
+        ),
         textAlign: TextAlign.start,
       ),
       actions: [
@@ -43,11 +52,11 @@ class AboutSection extends StatelessWidget {
             Navigator.of(dialog).pop();
             showUnaLicensePage(context: context, applicationName: 'Šokac');
           },
-          child: const Text('Licenses'),
+          child: Text(context.tr('Licenses')),
         ),
         UnaButton(
           onPressed: () => Navigator.of(dialog).pop(),
-          child: const Text('Close'),
+          child: Text(context.tr('Close')),
         ),
       ],
     ),

@@ -3,25 +3,25 @@ import '../protocol/command.dart';
 
 /// Equalizer presets and their codes on the wire.
 enum Preset {
-  standard(0x01, 'Standard', 'Balanced, for everyday listening.'),
-  vocal(0x02, 'Vocal', 'Clearer speech for podcasts and audiobooks.'),
-  bassBoost(0x03, 'Bass boost', 'More low end.'),
-  trebleBoost(0x04, 'Treble boost', 'Brighter highs.'),
-  classic(
-    0x08,
-    'Classic',
-    'Bone conduction only, with the air-conduction speaker off.',
-  ),
-  volumeBoost(0x0a, 'Volume boost', 'Louder, for noisy places.'),
-  swimming(0x07, 'Swimming', 'For use under water. Works in MP3 mode only.'),
-  privacy(0x09, 'Privacy', 'Leaks less sound to people nearby.'),
-  custom(0x05, 'Custom', 'Your own mix.');
+  standard(0x01),
+  vocal(0x02),
+  bassBoost(0x03),
+  trebleBoost(0x04),
 
-  const Preset(this.code, this.label, this.description);
+  /// Bone conduction only.
+  classic(0x08),
+  volumeBoost(0x0a),
+
+  /// Works in MP3 mode only.
+  swimming(0x07),
+  privacy(0x09),
+
+  /// The user's own band gains.
+  custom(0x05);
+
+  const Preset(this.code);
 
   final int code;
-  final String label;
-  final String description;
 
   /// Null for a code we don't know. The OpenRun Pro 2 also reports 0 until its
   /// equalizer has been set for the first time.

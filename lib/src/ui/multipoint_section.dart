@@ -7,6 +7,7 @@ import 'package:una/una.dart';
 import '../headset/client.dart';
 import '../state/headset_controller.dart';
 import 'run_change.dart';
+import 'translate.dart';
 
 /// Multipoint, and the phones and computers the headset is paired with.
 class MultipointSection extends StatelessWidget {
@@ -29,8 +30,10 @@ class MultipointSection extends StatelessWidget {
   Future<RememberedDevice?> _askWhichToKeep(BuildContext context) =>
       showUnaActionSheet<RememberedDevice>(
         context: context,
-        title: const Text('Which device stays connected?'),
-        message: const Text('Without multipoint the headset keeps only one.'),
+        title: Text(context.tr('Which device stays connected?')),
+        message: Text(
+          context.tr('Without multipoint the headset keeps only one.'),
+        ),
         actions: [
           for (final device in controller.devices)
             if (device.connected)
@@ -43,16 +46,17 @@ class MultipointSection extends StatelessWidget {
     final multipoint = controller.multipoint ?? false;
     final thisPhone = controller.thisPhone;
     return UnaListSection(
-      header: const Text('Paired with this headset'),
+      header: Text(context.tr('Paired with this headset')),
       children: [
         UnaSwitchListTile(
-          title: const Text('Multipoint'),
-          subtitle: const Text('Stay connected to two devices at once'),
+          title: Text(context.tr('Multipoint')),
+          subtitle: Text(context.tr('Stay connected to two devices at once')),
           value: multipoint,
           onChanged: (on) => unawaited(_toggle(context, on)),
         ),
         for (final device in controller.devices)
           _device(
+            context,
             device,
             isThisPhone: device == thisPhone,
             canChange: multipoint && device != thisPhone,
@@ -64,6 +68,7 @@ class MultipointSection extends StatelessWidget {
   /// Another device gets a switch to connect or disconnect it. This phone
   /// doesn't: turning it off would cut the app's own connection.
   Widget _device(
+    BuildContext context,
     RememberedDevice device, {
     required bool isThisPhone,
     required bool canChange,
@@ -71,10 +76,10 @@ class MultipointSection extends StatelessWidget {
     final title = Text(device.name.isEmpty ? device.address : device.name);
     final subtitle = Text(
       isThisPhone
-          ? 'This phone'
+          ? context.tr('This phone')
           : device.connected
-          ? 'Connected'
-          : 'Not connected',
+          ? context.tr('Connected')
+          : context.tr('Not connected'),
     );
     if (!canChange) return UnaListTile(title: title, subtitle: subtitle);
     return UnaSwitchListTile(

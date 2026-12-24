@@ -235,7 +235,7 @@ class HeadsetController extends ChangeNotifier {
       _changed();
     } on NoReplyException {
       _unanswered.add(what);
-    } on RefusedException {
+    } on UnexpectedReplyException {
       // Keep the last known value.
     }
   }

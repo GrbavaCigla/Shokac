@@ -7,6 +7,7 @@ import 'package:una/una.dart';
 import '../headset/model.dart';
 import '../state/headset_controller.dart';
 import 'run_change.dart';
+import 'translate.dart';
 
 /// The settings this model has and the headset answered for.
 class SettingsSection extends StatelessWidget {
@@ -24,56 +25,65 @@ class SettingsSection extends StatelessWidget {
     final rows = [
       for (final setting in Setting.values)
         if (controller.setting(setting) case final value?)
-          ?_row(setting, value),
+          ?_row(context, setting, value),
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
-    return UnaListSection(header: const Text('Settings'), children: rows);
+    return UnaListSection(header: Text(context.tr('Settings')), children: rows);
   }
 
   void _set(Setting setting, int value) =>
       unawaited(run(() => controller.setSetting(setting, value)));
 
-  Widget? _row(Setting setting, int value) => switch (setting) {
-    Setting.language => _choice(setting, value, 'Voice prompts', const [
-      'English',
-      'Chinese',
-      'Japanese',
-      'Korean',
+  Widget? _row(
+    BuildContext context,
+    Setting setting,
+    int value,
+  ) => switch (setting) {
+    Setting.language => _choice(setting, value, context.tr('Voice prompts'), [
+      context.tr('English'),
+      context.tr('Chinese'),
+      context.tr('Japanese'),
+      context.tr('Korean'),
     ]),
-    Setting.noiseCancelling => _toggle(setting, value, 'Noise cancelling'),
+    Setting.noiseCancelling => _toggle(
+      setting,
+      value,
+      context.tr('Noise cancelling'),
+    ),
     // Nothing to set while noise cancelling is off.
     Setting.noiseCancellingLevel =>
       controller.setting(Setting.noiseCancelling) == 1
           ? _LevelRow(level: value, onChanged: (level) => _set(setting, level))
           : null,
-    Setting.dolbyAtmos => _toggle(setting, value, 'Dolby Atmos'),
+    Setting.dolbyAtmos => _toggle(setting, value, context.tr('Dolby Atmos')),
     Setting.headTracking => _toggle(
       setting,
       value,
-      'Head tracking',
-      subtitle: 'Needs Dolby Atmos',
+      context.tr('Head tracking'),
+      subtitle: context.tr('Needs Dolby Atmos'),
       enabled: controller.setting(Setting.dolbyAtmos) == 1,
     ),
     Setting.wearingDetection => _toggle(
       setting,
       value,
-      'Wearing detection',
-      subtitle: 'Notices when you take the earbuds out',
+      context.tr('Wearing detection'),
+      subtitle: context.tr('Notices when you take the earbuds out'),
     ),
-    Setting.mediaSource => _choice(setting, value, 'Play from', const [
-      'Bluetooth',
-      'MP3 player',
+    Setting.mediaSource => _choice(setting, value, context.tr('Play from'), [
+      context.tr('Bluetooth'),
+      context.tr('MP3 player'),
     ]),
-    Setting.mp3PlaybackMode => _choice(setting, value, 'MP3 order', const [
-      'Normal',
-      'Shuffle',
-      'Repeat',
-    ]),
-    Setting.controls => _choice(setting, value, 'Buttons', const [
-      'Hold for assistant, volume + and − for source',
-      'Hold for source, volume + and − for assistant',
-      'Both switch the source',
-      'Both call the assistant',
+    Setting.mp3PlaybackMode => _choice(
+      setting,
+      value,
+      context.tr('MP3 order'),
+      [context.tr('Normal'), context.tr('Shuffle'), context.tr('Repeat')],
+    ),
+    Setting.controls => _choice(setting, value, context.tr('Buttons'), [
+      context.tr('Hold for assistant, volume + and − for source'),
+      context.tr('Hold for source, volume + and − for assistant'),
+      context.tr('Both switch the source'),
+      context.tr('Both call the assistant'),
     ], first: 1),
   };
 
@@ -141,7 +151,7 @@ class _ChoiceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => UnaListTile(
     title: Text(title),
-    value: Text(labels.asMap()[selected] ?? 'Unknown'),
+    value: Text(labels.asMap()[selected] ?? context.tr('Unknown')),
     showChevron: true,
     onTap: () => unawaited(_choose(context)),
   );
@@ -162,9 +172,9 @@ class _LevelRowState extends State<_LevelRow> {
 
   @override
   Widget build(BuildContext context) => UnaListTile(
-    title: const ExcludeSemantics(child: Text('Strength')),
+    title: ExcludeSemantics(child: Text(context.tr('Strength'))),
     subtitle: UnaSlider(
-      semanticLabel: 'Noise cancelling strength',
+      semanticLabel: context.tr('Noise cancelling strength'),
       value: _dragged ?? widget.level.clamp(0, 100).toDouble(),
       min: 0,
       max: 100,

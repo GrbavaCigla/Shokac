@@ -11,6 +11,7 @@ import 'model.dart';
 sealed class HeadsetException implements Exception {
   const HeadsetException(this.message);
 
+  /// For developers. What the user sees is in `ui/messages.dart`.
   final String message;
 
   @override
@@ -24,9 +25,19 @@ class NoReplyException extends HeadsetException {
     : super('The headset did not answer (${command.name}).');
 }
 
-/// The headset answered, but with an error or something unreadable.
+/// The headset answered with an error.
 class RefusedException extends HeadsetException {
   const RefusedException(super.message);
+}
+
+class TooManyDevicesException extends RefusedException {
+  const TooManyDevicesException() : super('Too many devices are connected.');
+}
+
+/// The headset answered with something unreadable.
+class UnexpectedReplyException extends HeadsetException {
+  UnexpectedReplyException(Command command)
+    : super('The headset sent an unexpected answer (${command.name}).');
 }
 
 class ConnectionClosedException extends HeadsetException {
@@ -177,9 +188,7 @@ class HeadsetClient {
   Future<Uint8List> _get(Command command, {int minLength = 1}) async {
     final args = (await request(command)).args;
     if (args.length < 1 + minLength || args[0] != 0) {
-      throw RefusedException(
-        'The headset sent an unexpected answer (${command.name}).',
-      );
+      throw UnexpectedReplyException(command);
     }
     return Uint8List.sublistView(args, 1);
   }
@@ -191,9 +200,7 @@ class HeadsetClient {
     final status = ByteData.sublistView(reply).getUint32(0, Endian.little);
     if (status == 0) return;
     if (command == Command.deviceConnect && status == 0x400) {
-      throw const RefusedException(
-        'Too many devices are connected. Disconnect one first.',
-      );
+      throw const TooManyDevicesException();
     }
     throw RefusedException(
       'The headset refused the change (status 0x${status.toRadixString(16)}).',

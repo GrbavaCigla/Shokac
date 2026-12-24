@@ -5,6 +5,7 @@ import 'package:una/una.dart';
 import '../headset/client.dart';
 import '../state/headset_controller.dart';
 import 'theme.dart';
+import 'translate.dart';
 
 /// The headset and how it is doing, on its own yellow to orange edge.
 class StatusCard extends StatelessWidget {
@@ -18,11 +19,15 @@ class StatusCard extends StatelessWidget {
     final connected = controller.devices.where((d) => d.connected).length;
     final status = [
       if (controller.playing case final playing?)
-        playing ? 'Playing' : 'Paused',
+        playing ? context.tr('Playing') : context.tr('Paused'),
       if (connected > 0)
-        connected == 1 ? '1 device connected' : '$connected devices connected',
+        context.trn(
+          '{count} device connected',
+          '{count} devices connected',
+          connected,
+        ),
     ];
-    final gauges = _gauges();
+    final gauges = _gauges(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: Swatch.edge,
@@ -70,21 +75,21 @@ class StatusCard extends StatelessWidget {
     );
   }
 
-  List<Widget> _gauges() {
+  List<Widget> _gauges(BuildContext context) {
     final battery = controller.battery;
     return [
       if (controller.model.earbuds) ...[
         if (battery != null && battery.length == 2) ...[
-          _Gauge.percent('Left', battery[0]),
-          _Gauge.percent('Right', battery[1]),
+          _Gauge.percent(context.tr('Left'), battery[0]),
+          _Gauge.percent(context.tr('Right'), battery[1]),
         ],
         if (controller.caseBattery case final percent?)
-          _Gauge.percent('Case', percent),
+          _Gauge.percent(context.tr('Case'), percent),
       ] else
-        _Gauge.percent('Battery', battery?.firstOrNull),
+        _Gauge.percent(context.tr('Battery'), battery?.firstOrNull),
       if (controller.volume case final volume?)
         _Gauge(
-          label: 'Volume',
+          label: context.tr('Volume'),
           value: '$volume/$maxVolume',
           level: volume / maxVolume,
         ),

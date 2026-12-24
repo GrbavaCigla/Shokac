@@ -8,7 +8,9 @@ import 'package:una/una.dart';
 import '../headset/model.dart';
 import '../state/headset_controller.dart';
 import 'gain_slider.dart';
+import 'messages.dart';
 import 'run_change.dart';
+import 'translate.dart';
 
 class EqualizerCard extends StatelessWidget {
   const EqualizerCard({required this.controller, required this.run, super.key});
@@ -21,14 +23,14 @@ class EqualizerCard extends StatelessWidget {
     final theme = UnaTheme.of(context);
     final preset = controller.equalizer?.preset;
     return UnaCard(
-      title: const Text('Equalizer'),
+      title: Text(context.tr('Equalizer')),
       child: UnaColumn(
         gap: GapSize.lg,
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           UnaChipGroup<Preset>(
-            semanticLabel: 'Preset',
+            semanticLabel: context.tr('Preset'),
             value: preset,
             allowDeselection: false,
             onChanged: (preset) {
@@ -37,11 +39,16 @@ class EqualizerCard extends StatelessWidget {
             },
             items: [
               for (final preset in controller.model.presets)
-                UnaChipGroupItem(value: preset, label: Text(preset.label)),
+                UnaChipGroupItem(
+                  value: preset,
+                  label: Text(presetName(context, preset)),
+                ),
             ],
           ),
           Text(
-            preset?.description ?? 'Pick a preset.',
+            preset == null
+                ? context.tr('Pick a preset.')
+                : presetDescription(context, preset),
             style: theme.textTheme.muted,
           ),
           if (preset == Preset.custom)
@@ -89,8 +96,8 @@ class _BandsState extends State<_Bands> {
 
   /// The headset never says which frequencies the bands are.
   String _name(int band) => switch (band) {
-    0 => 'Low',
-    _ when band == _bands.length - 1 => 'High',
+    0 => context.tr('Low'),
+    _ when band == _bands.length - 1 => context.tr('High'),
     _ => '${band + 1}',
   };
 
@@ -115,7 +122,10 @@ class _BandsState extends State<_Bands> {
               Expanded(
                 child: GainSlider(
                   key: ValueKey('band $index'),
-                  semanticLabel: 'Band ${index + 1} of ${_bands.length}',
+                  semanticLabel: context.tr('Band {band} of {count}', {
+                    'band': index + 1,
+                    'count': _bands.length,
+                  }),
                   gain: gain,
                   onChanged: (gain) => _set(index, gain),
                   onChangeEnd: _commit,
@@ -139,7 +149,7 @@ class _BandsState extends State<_Bands> {
             onPressed: _bands.every((gain) => gain == 0)
                 ? null
                 : () => widget.onChanged(List.filled(_bands.length, 0)),
-            child: const Text('Reset'),
+            child: Text(context.tr('Reset')),
           ),
         ),
       ],

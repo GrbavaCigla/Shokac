@@ -10,10 +10,12 @@ import '../state/band_store.dart';
 import '../state/headset_controller.dart';
 import 'about_section.dart';
 import 'equalizer_card.dart';
+import 'messages.dart';
 import 'multipoint_section.dart';
 import 'run_change.dart';
 import 'settings_section.dart';
 import 'status_card.dart';
+import 'translate.dart';
 
 /// Everything about one headset. Connects when it opens and hangs up when it
 /// closes.
@@ -102,8 +104,8 @@ class _HeadsetPageState extends State<HeadsetPage> {
       UnaToaster.of(context).show(
         UnaToast(
           variant: UnaToastVariant.destructive,
-          title: const Text('That did not work'),
-          description: Text(error.message),
+          title: Text(context.tr('That did not work')),
+          description: Text(errorMessage(context, error)),
         ),
       );
     }
@@ -119,17 +121,24 @@ class _HeadsetPageState extends State<HeadsetPage> {
         LinkStatus.connecting => _Centered(
           child: UnaEmpty(
             icon: const UnaSpinner(),
-            title: Text('Connecting to $_name'),
-            description: const Text('This can take a few seconds.'),
+            title: Text(
+              context.tr('Connecting to {headset}', {'headset': _name}),
+            ),
+            description: Text(context.tr('This can take a few seconds.')),
           ),
         ),
         LinkStatus.disconnected => _Centered(
           child: UnaEmpty(
             icon: const PhosphorIcon(PhosphorIconsRegular.plugs),
-            title: Text('$_name is not connected'),
-            description: Text('${_controller.error}'),
+            title: Text(
+              context.tr('{headset} is not connected', {'headset': _name}),
+            ),
+            description: Text(errorMessage(context, _controller.error)),
             actions: [
-              UnaButton(onPressed: _retry, child: const Text('Try again')),
+              UnaButton(
+                onPressed: _retry,
+                child: Text(context.tr('Try again')),
+              ),
             ],
           ),
         ),
@@ -169,12 +178,14 @@ class _Connected extends StatelessWidget {
           children: [
             StatusCard(controller: controller),
             if (!controller.model.known)
-              const UnaAlert(
+              UnaAlert(
                 variant: UnaAlertVariant.warning,
-                title: Text('Unknown model'),
+                title: Text(context.tr('Unknown model')),
                 description: Text(
-                  'Šokac does not know this headset. Some of these settings '
-                  'may do nothing on it.',
+                  context.tr(
+                    'Šokac does not know this headset. Some of these settings '
+                    'may do nothing on it.',
+                  ),
                 ),
               ),
             if (controller.equalizer != null)

@@ -1,0 +1,445 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR The Šokac authors
+# This file is distributed under the same license as the Šokac package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Šokac\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 01:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: lib/src/ui/about_section.dart
+msgid "About"
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid "Not affiliated with Shokz. Shokz is a trademark of its owner."
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid "Firmware"
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid "About Šokac"
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid ""
+"A free app for Shokz headphones that works in every region.\n"
+"\n"
+"The name plays on Shokz and Šokac, a member of the Šokci, a national "
+"minority in Vojvodina.\n"
+"\n"
+"Licensed under the GNU GPL, version 3 or later, with no warranty."
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid "Licenses"
+msgstr ""
+
+#: lib/src/ui/about_section.dart
+msgid "Close"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Equalizer"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Preset"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Pick a preset."
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Low"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "High"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+#, python-brace-format
+msgid "Band {band} of {count}"
+msgstr ""
+
+#: lib/src/ui/equalizer_card.dart
+msgid "Reset"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid "That did not work"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+#, python-brace-format
+msgid "Connecting to {headset}"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid "This can take a few seconds."
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+#, python-brace-format
+msgid "{headset} is not connected"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid "Try again"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid "Unknown model"
+msgstr ""
+
+#: lib/src/ui/headset_page.dart
+msgid ""
+"Šokac does not know this headset. Some of these settings may do nothing on "
+"it."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "No Bluetooth"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "This device has no Bluetooth, so it cannot reach a headset."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Allow nearby devices"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid ""
+"Without this permission Šokac cannot reach your headset. If Android no "
+"longer asks, allow it in the app settings."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid ""
+"Šokac needs this permission to talk to your headset. It is not used for "
+"anything else."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Allow"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "App settings"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Bluetooth is off"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Turn it on to reach your headset."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Turn on"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "No Shokz headset paired"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Pair your headset in the Bluetooth settings, then come back here."
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Bluetooth settings"
+msgstr ""
+
+#: lib/src/ui/home_page.dart
+msgid "Your headsets"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Standard"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Vocal"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Bass boost"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Treble boost"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Classic"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Volume boost"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Swimming"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Privacy"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Custom"
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Balanced, for everyday listening."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Clearer speech for podcasts and audiobooks."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "More low end."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Brighter highs."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Bone conduction only, with the air-conduction speaker off."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Louder, for noisy places."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "For use under water. Works in MP3 mode only."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Leaks less sound to people nearby."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Your own mix."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Could not reach the headset. Check that it is on and nearby."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "The connection to the headset was lost."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "The headset did not answer."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "Too many devices are connected. Disconnect one first."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "The headset sent an unexpected answer."
+msgstr ""
+
+#: lib/src/ui/messages.dart
+msgid "The headset refused the change."
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Which device stays connected?"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Without multipoint the headset keeps only one."
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Paired with this headset"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Multipoint"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Stay connected to two devices at once"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "This phone"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Connected"
+msgstr ""
+
+#: lib/src/ui/multipoint_section.dart
+msgid "Not connected"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Settings"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Voice prompts"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "English"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Chinese"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Japanese"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Korean"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Noise cancelling"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Dolby Atmos"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Head tracking"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Needs Dolby Atmos"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Wearing detection"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Notices when you take the earbuds out"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Play from"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Bluetooth"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "MP3 player"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "MP3 order"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Normal"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Shuffle"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Repeat"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Buttons"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Hold for assistant, volume + and − for source"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Hold for source, volume + and − for assistant"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Both switch the source"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Both call the assistant"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Unknown"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Strength"
+msgstr ""
+
+#: lib/src/ui/settings_section.dart
+msgid "Noise cancelling strength"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Playing"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Paused"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+#, python-brace-format
+msgid "{count} device connected"
+msgid_plural "{count} devices connected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/src/ui/status_card.dart
+msgid "Left"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Right"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Case"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Battery"
+msgstr ""
+
+#: lib/src/ui/status_card.dart
+msgid "Volume"
+msgstr ""

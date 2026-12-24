@@ -16,8 +16,7 @@ class UnreachableException implements Exception {
   const UnreachableException();
 
   @override
-  String toString() =>
-      'Could not reach the headset. Check that it is on and nearby.';
+  String toString() => 'Could not reach the headset.';
 }
 
 /// The phone's Bluetooth.

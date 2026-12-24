@@ -39,7 +39,7 @@ void main() {
     await tester.tap(find.text('Classic'));
     await settle(tester);
     expect(bluetooth.headset!.preset, Preset.classic.code);
-    expect(find.text(Preset.classic.description), findsOneWidget);
+    expect(find.textContaining('Bone conduction only'), findsOneWidget);
     expect(find.byType(UnaSlider), findsNothing);
   });
 
