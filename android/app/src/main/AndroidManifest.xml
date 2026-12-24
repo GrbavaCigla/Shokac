@@ -1,8 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Android 11 and older. Installed with the app, no prompt. -->
-    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
-    <!-- Android 12 and newer. The user is asked for it ("Nearby devices"). -->
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- flutter_classic_bluetooth brings the permissions to connect and scan.
+         Šokac never searches for devices, but the plugin stops any search
+         before it connects, and that takes the scan permission too. The ones
+         below are for features Šokac doesn't use. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" tools:node="remove"/>
     <uses-feature android:name="android.hardware.bluetooth" android:required="true"/>
 
     <application

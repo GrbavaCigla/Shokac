@@ -7,8 +7,10 @@ environment:
   sdk: ^3.14.4
 
 dependencies:
+  app_settings: ^9.1.0
   flutter:
     sdk: flutter
+  flutter_classic_bluetooth: ^1.7.8
   shared_preferences: ^2.5.6
   una: ^0.1.5
 
