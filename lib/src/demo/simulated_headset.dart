@@ -21,6 +21,8 @@ class SimulatedHeadset implements HeadsetLink {
   final Duration delay;
 
   int batteryLevel = 7;
+  int volume = 13;
+  bool playing = true;
   int preset = Preset.standard.code;
   List<int> bands = [];
   bool multipoint = true;
@@ -94,6 +96,10 @@ class SimulatedHeadset implements HeadsetLink {
             : [0, batteryLevel, 0xff, 0];
       case Command.caseBatteryGet when model.earbuds:
         return [0, 55];
+      case Command.volumeGet:
+        return [0, volume, 0, 0];
+      case Command.playbackGet:
+        return [0, playing ? 0xff : 0, 0, 0];
       case Command.equalizerGet when !model.equalizerV2:
         final custom = preset == Preset.custom.code;
         return [0, preset, ...custom ? bands : List.filled(5, 0), 0];

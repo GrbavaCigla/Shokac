@@ -28,6 +28,13 @@ void main() {
     expect(await client.battery(), [80]);
   });
 
+  test('reads volume and playback', () async {
+    expect(await client.volume(), 13);
+    expect(await client.playing(), isTrue);
+    headset.playing = false;
+    expect(await client.playing(), isFalse);
+  });
+
   test('every OpenRun Pro 2 preset sends the bytes from PROTOCOL.md', () async {
     const expected = {
       Preset.standard: [0x01, 0, 0, 0, 0, 0, 0, 0],

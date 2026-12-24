@@ -44,6 +44,9 @@ class EqualizerState {
   final List<int>? bands;
 }
 
+/// The highest volume seen on a headset, and probably the highest there is.
+const maxVolume = 16;
+
 /// A phone or computer the headset is paired with.
 class RememberedDevice {
   const RememberedDevice({
@@ -209,6 +212,11 @@ class HeadsetClient {
   }
 
   Future<int> caseBattery() async => (await _get(Command.caseBatteryGet))[0];
+
+  /// From 0 to [maxVolume].
+  Future<int> volume() async => (await _get(Command.volumeGet))[0];
+
+  Future<bool> playing() async => (await _get(Command.playbackGet))[0] != 0;
 
   Future<EqualizerState> equalizer() async {
     final reply = await _get(
