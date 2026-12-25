@@ -224,23 +224,26 @@ class HeadsetController extends ChangeNotifier {
     }
   }
 
-  Future<void> _read(
+  /// True if the headset answered.
+  Future<bool> _read(
     Object what,
     Future<void> Function(HeadsetClient client) read,
   ) async {
     final client = _client;
-    if (client == null || _unanswered.contains(what)) return;
+    if (client == null || _unanswered.contains(what)) return false;
     try {
       await read(client);
       _changed();
+      return true;
     } on NoReplyException {
       _unanswered.add(what);
     } on UnexpectedReplyException {
       // Keep the last known value.
     }
+    return false;
   }
 
-  Future<void> _readEqualizer() => _read('equalizer', (client) async {
+  Future<bool> _readEqualizer() => _read('equalizer', (client) async {
     final equalizer = _equalizer = await client.equalizer();
     final bands = equalizer.bands;
     if (bands != null && !listEquals(bands, _customBands)) {
@@ -249,51 +252,70 @@ class HeadsetController extends ChangeNotifier {
     }
   });
 
-  Future<void> _readDevices() async {
-    await _read(
+  /// True if the headset answered both.
+  Future<bool> _readDevices() async {
+    final multipoint = await _read(
       'multipoint',
       (client) async => _multipoint = await client.multipoint(),
     );
-    await _read(
+    final devices = await _read(
       'devices',
       (client) async => _devices = await client.rememberedDevices(),
     );
+    return multipoint && devices;
   }
 
-  Future<void> _readSetting(Setting setting) => _read(
+  Future<bool> _readSetting(Setting setting) => _read(
     setting,
     (client) async => _settings[setting] = await client.setting(setting),
   );
 
-  /// Sends a change, then reads back what became of it.
+  /// Sends a change, then reads back what became of it. [confirm] does that,
+  /// and is true if the headset now has the change.
+  ///
+  /// That decides, not the reply: the headset can apply a change and still
+  /// answer with something other than success, or not at all.
   Future<void> _write(
     Future<void> Function(HeadsetClient client) write,
-    Future<void> Function() readBack,
+    Future<bool> Function() confirm,
   ) async {
     final client = _client;
     if (client == null) throw const ConnectionClosedException();
     _changed();
+    HeadsetException? failure;
     try {
       await write(client);
-    } finally {
-      await _ignoreClosed(readBack());
+    } on HeadsetException catch (error) {
+      failure = error;
     }
+    var confirmed = false;
+    await _ignoreClosed(confirm().then((value) => confirmed = value));
+    if (failure == null) return;
+    debugPrint('Change ${confirmed ? 'applied anyway' : 'failed'}: $failure');
+    if (!confirmed) throw failure;
   }
 
   Future<void> setPreset(Preset preset) {
     if (preset == Preset.custom) return setCustomBands(_customBands);
     _equalizer = EqualizerState(preset);
-    return _write((client) => client.setPreset(preset), _readEqualizer);
+    return _write(
+      (client) => client.setPreset(preset),
+      () async => await _readEqualizer() && _equalizer?.preset == preset,
+    );
   }
 
   Future<void> setCustomBands(List<int> bands) async {
     _customBands = bands;
     _equalizer = EqualizerState(Preset.custom, bands);
-    await _write((client) => client.setCustomEqualizer(bands), _readEqualizer);
+    await _write(
+      (client) => client.setCustomEqualizer(bands),
+      () async =>
+          await _readEqualizer() && listEquals(_equalizer?.bands, bands),
+    );
     await _store.save(headset.address, _customBands);
   }
 
-  Future<void> setSetting(Setting setting, int value) {
+  Future<void> setSetting(Setting setting, int value) async {
     _settings[setting] = value;
     // The official app turns head tracking off along with Dolby Atmos.
     final stopTracking =
@@ -301,21 +323,19 @@ class HeadsetController extends ChangeNotifier {
         value == 0 &&
         model.settings.contains(Setting.headTracking);
     if (stopTracking) _settings[Setting.headTracking] = 0;
-    return _write(
-      (client) async {
-        await client.setSetting(setting, value);
-        if (stopTracking) await client.setSetting(Setting.headTracking, 0);
-      },
-      () async {
-        await _readSetting(setting);
-        if (stopTracking) await _readSetting(Setting.headTracking);
-      },
+    await _write(
+      (client) => client.setSetting(setting, value),
+      () async => await _readSetting(setting) && _settings[setting] == value,
     );
+    if (stopTracking) await setSetting(Setting.headTracking, 0);
   }
 
   Future<void> multipointOn() {
     _multipoint = true;
-    return _write((client) => client.multipointOn(), _readDevices);
+    return _write(
+      (client) => client.multipointOn(),
+      () async => await _readDevices() && _multipoint == true,
+    );
   }
 
   /// Turns multipoint off, leaving only [keep] connected.
@@ -323,13 +343,20 @@ class HeadsetController extends ChangeNotifier {
     _multipoint = false;
     return _write(
       (client) => client.multipointOff(keep: keep.address),
-      _readDevices,
+      () async => await _readDevices() && _multipoint == false,
     );
   }
 
-  Future<void> connectDevice(RememberedDevice device) =>
-      _write((client) => client.connectDevice(device.address), _readDevices);
+  Future<void> connectDevice(RememberedDevice device) => _write(
+    (client) => client.connectDevice(device.address),
+    () async => await _readDevices() && _isConnected(device),
+  );
 
-  Future<void> disconnectDevice(RememberedDevice device) =>
-      _write((client) => client.disconnectDevice(device.address), _readDevices);
+  Future<void> disconnectDevice(RememberedDevice device) => _write(
+    (client) => client.disconnectDevice(device.address),
+    () async => await _readDevices() && !_isConnected(device),
+  );
+
+  bool _isConnected(RememberedDevice device) =>
+      _devices.any((d) => d.address == device.address && d.connected);
 }

@@ -100,6 +100,13 @@ void main() {
     expect(controller.devices.last.connected, isFalse);
   });
 
+  test('a change that took is no failure, whatever the reply', () async {
+    await open();
+    bluetooth.headset!.oddReplies[Command.languageSet] = [7, 0, 0, 0];
+    await controller.setSetting(Setting.language, 2);
+    expect(controller.setting(Setting.language), 2);
+  });
+
   test('an unreachable headset can be tried again', () async {
     await open();
     controller.dispose();
