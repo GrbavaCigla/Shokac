@@ -194,11 +194,18 @@ class HeadsetClient {
   }
 
   /// A set reply is a 32-bit status, zero for success.
-  Future<void> _set(Command command, [List<int> args = const []]) async {
+  ///
+  /// The OpenRun Pro 2 answers a new language differently: with a status byte,
+  /// then the language. [echo] is the value to accept there.
+  Future<void> _set(
+    Command command, [
+    List<int> args = const [],
+    int echo = 0,
+  ]) async {
     final reply = (await request(command, args)).args;
     if (reply.length < 4) return;
     final status = ByteData.sublistView(reply).getUint32(0, Endian.little);
-    if (status == 0) return;
+    if (status == 0 || status == echo << 8) return;
     if (command == Command.deviceConnect && status == 0x400) {
       throw const TooManyDevicesException();
     }
@@ -249,7 +256,7 @@ class HeadsetClient {
   Future<int> setting(Setting setting) async => (await _get(setting.get))[0];
 
   Future<void> setSetting(Setting setting, int value) =>
-      _set(setting.set, uint32(value));
+      _set(setting.set, uint32(value), value);
 
   Future<bool> multipoint() async =>
       (await _get(Command.multipointGet))[0] == 1;

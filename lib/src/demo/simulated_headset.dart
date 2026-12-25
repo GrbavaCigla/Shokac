@@ -30,6 +30,9 @@ class SimulatedHeadset implements HeadsetLink {
   final settings = <Setting, int>{};
   final devices = <SimulatedDevice>[];
 
+  /// Replies to send in place of the usual ones. The commands still work.
+  final oddReplies = <Command, List<int>>{};
+
   /// Commands whose first request goes unanswered.
   final ignoreOnce = <Command>{};
 
@@ -70,7 +73,8 @@ class SimulatedHeadset implements HeadsetLink {
     final command = message.command;
     if (command == null || ignoreOnce.remove(command)) return;
     final reply = _answer(command, message.args);
-    if (reply != null) _send(command.group, command.replyCode, reply);
+    if (reply == null) return;
+    _send(command.group, command.replyCode, oddReplies[command] ?? reply);
   }
 
   List<int>? _answer(Command command, Uint8List args) {
@@ -79,7 +83,7 @@ class SimulatedHeadset implements HeadsetLink {
       if (command == setting.get) return [0, settings[setting] ?? 0];
       if (command == setting.set) {
         settings[setting] = args[0];
-        return ok;
+        return setting == Setting.language ? [0, args[0], 0, 0] : ok;
       }
     }
     switch (command) {

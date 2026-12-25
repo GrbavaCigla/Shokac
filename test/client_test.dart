@@ -86,6 +86,12 @@ void main() {
     expect(await client.caseBattery(), 55);
   });
 
+  test('a new language is answered with the language', () async {
+    // 00 02 00 00, as seen on a real OpenRun Pro 2.
+    await client.setSetting(Setting.language, 2);
+    expect(headset.settings[Setting.language], 2);
+  });
+
   test('settings are written as 32-bit numbers', () async {
     await client.setSetting(Setting.language, 2);
     expect(headset.received.last.args, [2, 0, 0, 0]);
